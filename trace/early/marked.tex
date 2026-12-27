@@ -1,0 +1,60 @@
+\section{The first obstruction to preserving a deeper marking}\label{sec:marked}
+The residue requirement in PC-5626 has a natural extension. One may ask
+to preserve an entire local isometry modulo $\pi^n$ along with its action
+on the residue vector space. The determinant filtration gives a sharp boundary.
+
+\begin{proposition}
+Take nonsingular integral Hermitian lattices over $\mathbb F_2[t,t^{-1}]$
+of the same positive rank and equal determinant, with a rational isometry and
+integral local isometries at all finite places of the fixed field.
+Fix one exact local isometry $g$ at the ramified place, and $n\ge1$.
+Let $\epsilon=0$ if the local source has $b=0$ in
+Theorem~\ref{thm:det-filtration}, and $\epsilon=1$ otherwise.
+A global integral isometry congruent to $g$ modulo $\pi^n$ exists precisely when
+\[
+ \det(g)\in t^{\mathbb Z} U_{n+\epsilon}.
+\]
+For each fixed pair of such lattices the number of determinant obstruction
+cosets among local markings is
+\[
+ \left[U_1:t^{\mathbb Z} U_m\right]
+ =2^{\mathbf{1}_{m>1}+\lfloor (m-1)/2\rfloor-\lceil\log_2 m\rceil},
+ \qquad m=n+\epsilon .
+\]
+Consequently every marking globalizes through depth five, or through depth
+six when $\epsilon=0$. Both cutoffs are sharp.
+\end{proposition}
+\begin{proof}
+All exact local isometries congruent to $g$ form the coset $gG_n$.
+A global integral isometry has determinant a Laurent unit $t^k$, proving necessity.
+Conversely choose a representative of the coset with determinant $t^k$ by
+Theorem~\ref{thm:det-filtration}. At every other finite place one can adjust
+the local determinant freely among norm-one units. Apply the same special
+unitary strong approximation argument as for the residue condition, with
+the open subgroup at the ramified place now reduced to the identity
+modulo $\pi^n$. This changes neither the split place nor the restrictions
+at the other places. In rank one the local determinant is the isometry
+itself, and the selected Laurent unit is global because the two forms coincide.
+
+For $z\in U_1\setminus\{1\}$, write $z=w/\bar w$ as in the depth lemma.
+Odd $v(w)$ gives $v(z-1)=1$, and even $v(w)$ allows normalization
+$w=1+c\pi$, $c\in B$, giving $v(z-1)=2+v(c)$. Thus exactly the levels
+$1,2,4,6,8,\ldots$ occur. Each nonzero graded quotient has order two
+by the leading coefficient map. Also $v(t^k-1)=2^{v_2(k)}$ for nonzero
+integers $k$, by the Frobenius identity and the simple linear term at odd
+powers. Hence $t$ has order $2^{\lceil\log_2 m\rceil}$ modulo $U_m$.
+This proves the index formula. All the obstruction cosets are attained
+even for a fixed pair since the determinants of its local isometries contain
+a translate of $U_2$ and $t$ represents the missing coset of $U_1/U_2$.
+
+Explicitly take $w=1+\pi^5$ and $z=w/\bar w$ of exact depth six.
+On the unimodular hyperbolic plane $g=\operatorname{diag}(w,\bar w^{-1})$
+has determinant $z$ and $\epsilon=1$. At $n=6$ it cannot be matched globally,
+since no $t^k$ has exact depth six and $U_7$ cannot change that term.
+For the identity Gram matrix of rank two use $g=\operatorname{diag}(z,1)$
+at $n=7$ with $\epsilon=0$. In both examples the underlying lattices coincide.
+\end{proof}
+
+These examples concern a prescribed local matrix. The working precision of a
+finite isometry test does not require its witness to be reproduced globally
+to that precision. Only the residue marking enters the spin classification.

@@ -1,0 +1,7 @@
+# Selected discovery evidence
+
+**complete=false** · Partial historical record in a custom format. This guide and the indexes are retrospective. Original event files and excerpts retain their wording and time precision. No prompts or calls were reconstructed. The first searches, complete parallel sessions and full tool exchanges are missing. Personal paths, private metadata and unrelated work are omitted. No Grade A certification is claimed.
+
+[MTIMES.txt](MTIMES.txt) contains selected original index rows in chronological order. The times are file modification metadata in UTC, not session events. Match the historical names to the public paths in SOURCES.csv. Ten identical files are retained in reproduction/ only. The [early comparison](early/comparison.md) concerns the initial proof of #8213. Its private status and references to companion files describe the earlier package. See the [current comparison](../Comparison.md) for the accepted revision. The failed Lean draft in later/ belongs to a subsequent audit. See the [chronology](../TRAJECTORY.md) for the separate conversation summaries and their limitations.
+
+[SOURCES.csv](SOURCES.csv) maps the recovered selections to one-based original and public lines, using SHA-256. A path redaction leaves the traceback basename. File names in the source columns identify historical archives held separately. Historical scripts and fragments are evidence only. Use the [repository instructions](../README.md) to reproduce the current results.

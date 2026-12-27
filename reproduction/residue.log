@@ -1,0 +1,5 @@
+(0, 2) pairs 8 tested 16 positive 8 negative 8
+(0, 1, 1) pairs 32 tested 768 positive 192 negative 576
+(1, 1, 2) pairs 32 tested 768 positive 192 negative 576
+(0, 0, 2) pairs 32 tested 768 positive 120 negative 648
+(0, 1, 1, 2) pairs 128 tested 24576 positive 3072 negative 21504

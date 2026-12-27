@@ -1,0 +1,9 @@
+{
+  "complete": false,
+  "omitted": [
+    "initial searches",
+    "full prompts and parallel sessions",
+    "complete tool calls and outputs",
+    "private data and unrelated work"
+  ]
+}

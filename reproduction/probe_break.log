@@ -1,0 +1,4 @@
+delta 2 units 2048 image 32 full 64 levels [1, 2, 4, 6, 8, 10] PASS n=1..12
+delta 4 units 2048 image 16 full 32 levels [3, 4, 6, 8, 10] PASS n=1..12
+delta 6 units 2048 image 8 full 16 levels [5, 6, 8, 10] PASS n=1..12
+delta 8 units 2048 image 4 full 8 levels [7, 8, 10] PASS n=1..12

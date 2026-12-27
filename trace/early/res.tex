@@ -1,0 +1,61 @@
+\section{A decision algorithm over the binary residue field}\label{res}
+The preceding bound still suggests searching exponentially many jets as the largest elementary divisor grows. We show that no such search is needed. Choose Jordan bases over $O$ for $H=\perp H_j$ and $H'=\perp H'_j$, ordered by increasing scale, with equal multiplicities. The prime denotes the receiving lattice. Transform the allowed residue maps into these bases. Use
+$J_j=\pi^{-j}H_j\bmod\pi$ and $J'_j=\pi^{-j}H'_j\bmod\pi$.
+Both are symmetric and nonsingular. Missing scales contribute nothing.
+
+\paragraph{Construction.}
+Test a binary matrix $R$ only if block lower triangular with invertible diagonal blocks. Define $C_{ki}=R_{ki}$ for $k\ge i$. For $i<j$ put $C_{ij}=\pi^{j-i}X_{ij}$ with binary $X_{ij}$, uniquely determined for each $j$ in descending $i$ by
+\[
+ R_{ii}^tJ'_i X_{ij}+\sum_{i<k<j}R_{ki}^tJ'_k X_{kj}
+                   +R_{ji}^tJ'_j R_{jj}=0.
+\]
+Set $M=C^\dagger H'C$, $M_j=M_{jj}$. These systems simply set the depth-$j$ symbol of $M_{ij}$ to zero. Indeed rows $k<i$ cost at least $j+i-k$ and rows $k>j$ cost at least $k$. The leading coefficients of $\pi$ and $\bar\pi$ agree. Thus $v(M_{ij})\ge j+1$ when $i<j$.
+
+\begin{theorem}[Residue test]\label{test}
+A prescribed $R$ lifts to an integral local isometry exactly when it has the triangular shape above and every occupied scale passes the following tests:
+\begin{align*}
+ v(M_j-H_j)&\ge j+1,\\
+ v(\diag(M_j-H_j))&\ge j+2 &&(j\text{ odd}),\\
+ \det M_j/\det H_j&\in1+u^2B &&(j\text{ even}).
+\end{align*}
+Only the last two tests depend on more than the leading Gram symbols.
+\end{theorem}
+\begin{proof}
+For necessity let $V$ be exact. From $H'V=(V^\dagger)^{-1}H$ we get $v(V_{ij})\ge\max(0,j-i)$. Consequently its upper leading symbols solve precisely the displayed systems. In block column $j$ multiply on the right by $T_j=V_{jj}^{-1}R_{jj}\equiv I\bmod\pi$. The normalized column now has the exact same diagonal block as $C$, and the other rows differ from those of $C$ by depth at least $\max(0,j-k)+1$. Its Gram matrix is $T_j^\dagger H_jT_j$. In row $k\ne j$ the contribution to the Gram difference has depth at least $j+|k-j|+1$. The quadratic difference term has one extra digit. On the diagonal the linear terms form a trace. Hence
+\[
+ v(M_j-T_j^\dagger H_jT_j)\ge j+2,
+ \qquad v(\diag(M_j-T_j^\dagger H_jT_j))\ge j+4\quad(j\text{ even}).
+\]
+Here the last estimate uses $\operatorname{Tr}(\pi^{j+2}O)\subseteq\pi^{j+4}O$ and the even valuation of norms. For odd $j$ the diagonal change from $T_j-I$ itself has depth at least $j+2$ by the trace bound and the quadratic estimate.
+
+For even $j$ divide both Gram matrices by $u^{j/2}$. The reference matrix $Q$ is unimodular and the perturbation $L$ has depth two with diagonal of depth four. In $\det(I+Q^{-1}L)$ the linear term has depth four because each off-diagonal pair is the trace of an element of $\pi^2O$. Higher terms have depth at least four. The normalized determinant ratio is therefore a unit norm. Multiplication by $N(\det T_j)$ preserves this condition. This proves necessity.
+
+For sufficiency eliminate off-diagonal blocks in increasing order using integral block column operations and their adjoints. At pivot $i$ the coefficients for column $q>i$ have depth at least $q+1-i$. At remaining positions $i<p\le q$ the Schur change has depth at least
+\[
+ (p+1)-i+(q+1)\ge q+3 .
+\]
+It preserves the cross estimates and all tests. In the even determinant test the change after scaling has depth at least three and the ratio is fixed, hence of depth at least four relative to one. All pivot matrices remain invertible after scaling by $\pi^{-i}$. Every operation preserves residue.
+
+On an even scale the block has $d=j$, and Theorem~\ref{crit} applies with the identity residue. On an odd scale remove off-diagonal errors of depth $j+1$ by the strict upper correction. Its quadratic error has depth at least $j+2$. The odd-depth iteration after Theorem~\ref{crit} applies. Combining the block corrections yields the required isometry with residue $R$.
+\end{proof}
+
+\begin{corollary}[Locality in the scale index]
+Only distances at most two between scales can affect the arithmetic decision for a fixed triangular residue map. All lower blocks at distance greater than two are free as far as this local arithmetic test is concerned.
+\end{corollary}
+\begin{proof}
+Row $k$ contributes to $M_j$ at depth at least $j+|k-j|$. Odd scales need only distances zero and one. Even scales use the determinant of the normalized matrix modulo $\pi^3$, which suffices since its ratio is fixed. For $X_{kj}$ with $j-k\le2$ only intermediate indices in this interval occur. Distant upper symbols can still be constructed when lifting.
+\end{proof}
+
+Thus one may enumerate at most $|\GL_r(\F_2)|$ candidates, retaining only those allowed by spin and the scale flag. No polynomial bound in rank is asserted. Jordan reduction may be done exactly over the rational function field localized at $\pi$: pivot selection and projection use only valuations and field operations. Alternatively the tests consume normalized block entries through two digits beyond their leading term. They do not give a constant input precision in the original basis.
+
+For example, $\diag(1,u^2(1+u))$ and $\diag(1+u,u^2)$ have equal determinant and Smith data. Their leading blocks agree. The first scale fails the norm test, since the gap of four prevents any compensating change. A total determinant test cannot replace the even block tests in this algorithm.
+\begin{corollary}[Eliminating distant binary variables]
+In the spin test of Section~\ref{spin}, let $r_j$ be the block sizes. It suffices to try at most
+\[
+ 2^{\sum_j r_j(r_j+r_{j+1}+r_{j+2})}
+\]
+assignments followed by binary linear systems. The distance two in the fixed-map test cannot uniformly be decreased.
+\end{corollary}
+\begin{proof}
+Enumerate the indicated lower bands, discarding singular diagonal blocks. The remaining condition $R\chi=\chi'$ is linear. In even parity the difference $\beta'(Rx)-\beta(x)$ is additive once the polar forms match, which the leading test at scale zero ensures (if absent, both polar forms vanish). Check it on basis vectors. Each still unknown contribution to their images lies in the radical of the target polar form, where the refinement is a character with values $0,1/2$. These equations are therefore binary linear after subtracting the known terms, rejecting incompatible constants. This proves the bound. For $H=H'=\diag(1,u)$ the lower unit shear on residues changes the scale-zero column norm to $1+u$ in the canonical test, failing the unit norm condition. The identity passes with the same bands through distance one. Replacing $u$ by $u^m$ for $m\ge2$ makes the shear admissible by the locality result.
+\end{proof}

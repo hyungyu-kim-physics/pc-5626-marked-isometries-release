@@ -1,0 +1,3 @@
+no checking program for this problem
+PC-005626 is listed for expert review. No automated verdict is claimed.
+Local evidence is in reproduction/. See README.md there for assumptions and commands.

@@ -1,0 +1,12 @@
+0,4 0 of 6 lift
+0,4 self 2 of 6 lift
+2,4 1 of 6 lift
+2,4 self 1 of 6 lift
+4,4 0 of 6 lift
+4,4 self 6 of 6 lift
+3,3 2 of 6 lift
+3,3 self 2 of 6 lift
+3,3 anisotropic 6 of 6 lift
+2,4 nonadapted 1 of 6 lift
+0,4 nonadapted 2 of 6 lift
+66 comparisons, 23 positive, no discrepancy

@@ -1,0 +1,37 @@
+# Independent audit of the marked residue algorithm
+
+**Verdict.** The proposed criterion works for integral Hermitian forms nonsingular over the fraction field at the specified ramified place. The proof needs separate arguments for the diagonal normalization, for the determinant ratio in even scale and for the divisibility of the inverse used in Schur elimination. Its decision constraints depend only on scales at distance at most two. All statements below are written calculations, without a Lean certificate or an independent priority claim.
+
+## Setup
+
+Write H for the source and G for the target, already in orthogonal Jordan bases. The same finite set of nonnegative integer scales and the same positive block sizes at each scale are necessary by elementary divisors over the local DVR. At scale i write H_i, G_i for blocks invertible after division by π^i. We test U†GU=H with U reducing to the prescribed R. Use v(π)=1, v(u)=2, ππ̄=u, π+π̄=u. For the trace the lower bound on valuation at input depth d is d+2 for even d and d+1 for odd d. Norm values of vectors are in the fixed field and have even valuation. Norms of extension units are exactly 1+u²B with B=F₂[[u]].
+
+## 1. The missing upper entries are forced to leading order
+
+The equation GU=(U†)⁻¹H implies v(U_ij)≥max(0,j−i). In particular R is block lower triangular with invertible diagonal. Write X_ij for the reduction of π^(i−j)U_ij when i<j, and X_ii=R_ii. For i<j divide the (i,j) Gram equation by π^j and reduce. Rows k<i have valuation at least i+j−k>j and rows k>j have valuation at least k>j. What remains is
+
+    Σ_{i≤k≤j} R_ki^t (π^(−k) G_k mod π) X_kj = 0.
+
+The coefficient on the left of X_ij is invertible. Recursion in decreasing i for each fixed j gives the unique upper symbols, including when scales are missing. No conjugation factor survives reduction. Form C using the constant 0/1 lifts of R on and below the block diagonal and π^(j−i) times the lifted symbol above it. Then C is invertible and the cross Gram at (i,j) has depth ≥j+1. Write B_j=(C†GC)_jj. In particular π^(−j)B_j is invertible since only row j contributes to its reduction.
+
+## 2. Necessity, with the diagonal block held fixed
+
+A potential error would be to replace U_jj by its constant residue lift without changing the target Gram of its column. Instead postmultiply U by the block diagonal D with D_j=U_jj⁻¹ C_jj ≡ I mod π. The new diagonal Gram is H'_j=D_j† H_j D_j. All upper symbols and lower residues are unchanged. Column j of UD and C now agree exactly in row j. For k≠j put s=max(0,j−k). In row k both have depth ≥s and their difference depth ≥s+1. The Gram difference from that row has depth ≥k+2s+1=j+|k−j|+1. On a diagonal entry the linear part is a trace and the quadratic part has depth ≥j+|k−j|+2.
+
+Consequently B_j agrees with H'_j to depth j+2, and with H_j to depth j+1. For odd j, conjugation by D_j preserves the diagonal entries of H_j to depth j+3. Its linear part is a trace of depth j+1 (even), and the quadratic part has depth at least j+2 rounded up to even. Thus the diagonal of B_j−H_j vanishes modulo π^(j+2), equivalently modulo π^(j+3).
+
+For even j, the diagonal of B_j−H'_j has depth ≥j+4. For the nearest neighboring scale the linear term is a trace of depth j+2, and the quadratic contribution has depth ≥j+3 rounded up to even. More distant scales satisfy the same lower bound. Put A=H'_j/u^(j/2) and E=(B_j−H'_j)/u^(j/2). Both matrices are Hermitian, A is unimodular, E has depth ≥2 and its diagonal has depth ≥4. Then tr(A⁻¹E) has depth ≥4 because each off-diagonal pair contributes a field trace of an element of depth ≥2. All higher terms in det(I+A⁻¹E) have depth ≥4 as well. The determinant ratio is therefore a unit norm. The ratio det(H'_j)/det(H_j)=N(det D_j) is already a unit norm, giving the required test for B_j. Merely citing entrywise congruence to depth j+2 without the extra diagonal control would fail.
+
+## 3. Sufficiency and the cost of orthogonal elimination
+
+Split off the least remaining scale i. A cross block (i,p) has depth ≥p+1. Multiplication by the inverse pivot costs i powers because its reduction after scaling is invertible. Each column correction therefore has depth ≥p+1−i≥2 and preserves the marking. For remaining p≤q the Schur correction has depth ≥p+q+2−i≥q+3. Thus each subsequent cross estimate and scaled invertibility persists. The diagonal-block estimates survive. In particular an even-scale determinant ratio changes by 1 modulo π³, hence by 1 modulo π⁴ since the ratio lies in the fixed field. No condition on a determinant of a mixed-scale cross matrix is required.
+
+It remains to lift within one modular block, preserving identity modulo π. At odd j the diagonal test allows a strictly triangular first correction of the off-diagonal error at depth j+1. The correction has depth ≥1, the quadratic error depth ≥j+2, and its diagonal depth ≥j+3 by parity. At depth j+2 (odd) the next correction again needs only the off-diagonal. From depth j+3 the usual trace correction loses at most one power, and the new error has depth ≥2(k−1)−j≥k+1 at step k.
+
+At even j first divide by u^(j/2). The two unimodular forms agree modulo π and have determinant ratio a unit norm. Remove the off-diagonal difference at depth 1 by a strictly triangular correction through the inverse Gram. The new error is uΔ and the determinant condition still holds. With A the current Gram and D=A⁻¹, expansion of det(I+uDΔ) forces tr(DΔ)=0 mod π. The binary diagonal vector of Δ is perpendicular to the binary diagonal vector d of D. Multiplication by I+πDZ for constant symmetric Z changes the Gram by u(Z+ZDZ). Its diagonal modulo π after removing u is diag Z+Zd. The image is d-perpendicular: a diagonal unit at i with d_i=0 gives e_i, and each pair of distinct support indices gives e_i+e_j via the corresponding symmetric off-diagonal matrix. These span the hyperplane, including the case d=0. Correct that diagonal, then the off-diagonal at depth 2 by a triangular step. The remaining error has depth ≥3. For depth k≥3, a trace correction at even k gives new depth ≥2(k−1)≥k+1, and at odd k a triangular step costs no power. All changes approach the identity with increasing depth. Completeness gives an isometry with the original residue.
+
+## 4. Additional locality and audits
+
+Row k contributes to B_j at depth at least j+|k−j|. At odd j only distances ≤1 enter the tests. At even j rows farther than two change the normalized determinant by 1 modulo π³, which is 1 modulo π⁴ in the fixed field. A needed upper symbol at distance two only uses intermediate scales in that interval. Hence the tests themselves all have radius two in the scale grading. For construction one must still fill distant upper symbols before taking Schur complements. Arbitrary lower entries beyond distance two impose no additional local constraints, though a prescribed external spin marking can still constrain them.
+
+The F₂ search applies to the residue matrix. It does not mean that the Gram data themselves can be reduced to their leading coefficients. Even-scale determinants need the normalized coefficient of u, and the odd-scale diagonal condition needs depth j+2. In particular a test of the determinant of the whole lattice alone cannot replace the per-block checks for a fixed marking. These conclusions concern the exact local isometry question. A global step must preserve the prescribed residue, not arbitrary higher coefficients of C.

@@ -1,0 +1,49 @@
+\section{From ordinary Newton iteration to a sharp test}\label{prec}
+Work over $O$ of Section~\ref{sec:det}. Write $e=\ord_u\det H$ and
+\[
+ d=-v(H^{-1}),\qquad a=\min\{i\ge0:u^i H^{-1}\text{ integral}\}=\lceil d/2\rceil\le e .
+\]
+Indeed Smith reduction over $O$ gives $d$ as the largest elementary exponent and their sum is $2e$. Integral invertible left and right changes preserve matrix valuation. Suppose $H'$ has the same $d$ and $\det H'/\det H$ is the norm of a unit. An invertible congruence witness modulo $\pi^N$ lifts entrywise to an integral matrix $V$ with unit determinant. Put $G=V^\dagger H'V$. Throughout, $\det G/\det H$ remains a unit norm and the scaled inverse $D=u^aG^{-1}$ is integral and Hermitian. Under $G\mapsto P^\dagger GP$ it becomes $P^{-1}D(P^\dagger)^{-1}$.
+
+\begin{proposition}[Ordinary iteration]
+Depth $2a+6$ suffices even without the norm test, assuming the same inverse bound for $H'$. The same conclusion holds with $a$ replaced throughout by any larger exponent, in particular $e$ when the Smith data agree.
+\end{proposition}
+\begin{proof}
+Write $G=H+u^k\Delta$ with $k\ge a+3$. This is possible initially since $uO=\pi^2O$, and $\Delta$ is Hermitian since $u$ is fixed. Take $Y$ strictly above the diagonal equal to $u\Delta$, zero below, with $Y_{ii}=t\Delta_{ii}$. Then $Y^\dagger+Y=u\Delta$. For $m=k-a-1$ set $P=I-u^mDY$. The two linear terms sum to $-u^{m+a+1}\Delta$. The quadratic term uses $DGD=u^aD$, giving
+\[
+ P^\dagger GP=H+u^{2k-a-2}Y^\dagger DY .
+\]
+The new error coefficient is Hermitian. Since $m\ge2$, $P$ is a unit congruent to $I$ modulo $u^2$ and does not change the determinant valuation. Now $k'-(a+2)=2(k-a-2)$, so the exponents tend to infinity. Partial products are Cauchy since the difference of each successive pair is divisible by $u^m$ and all products are integral. Completeness gives a limit, invertible by its unchanged residue. Continuity of multiplication and conjugation gives exact equality after taking limits. This proves the requested improvements from $4e+6$ to $2e+6$ and $2a+6$.
+\end{proof}
+
+\begin{lemma}[Binary correction]\label{binary}
+For $c\in\F_2^r$, the image of $Z\mapsto\diag Z+Zc$ on binary symmetric matrices is $c^\perp$.
+\end{lemma}
+\begin{proof}
+The dot product with $c$ vanishes by cancellation. Diagonal matrix units reach each coordinate outside the support of $c$. Symmetric off-diagonal pairs inside the support reach all even sums there. Compare [2, Theorem 7] and [5, Lemma 4.6].
+\end{proof}
+
+\begin{theorem}[Critical depth]\label{crit}
+Under the stated inverse and norm hypotheses an isometry with prescribed residue exists if and only if it exists modulo $\pi^{2a+1}$ with that residue.
+\end{theorem}
+\begin{proof}
+Necessity follows by reduction. For sufficiency write $L=G-H$. For any integral $X$ of depth greater than $d$, the correction $P=I+G^{-1}X$ is integral and preserves the residue. Its new error is
+\[
+ L+X+X^\dagger+X^\dagger G^{-1}X .
+\]
+At depth $2a+1$, take $X$ equal to the strict upper triangle of $L$. Diagonals are fixed-field elements of even valuation. The new depth is at least $2a+2$, since $2(2a+1)-d\ge 2a+2$.
+
+Reset $G$ and $D$ after each correction. Write $L=u^{a+1}\Delta$. In characteristic two,
+\[
+ \det H/\det G=\det(I+uD\Delta)\equiv 1+u\tr(D\Delta)\pmod{u^2O}.
+\]
+The unit norm formula forces $\tr(D\Delta)\equiv0\bmod\pi$. In the residue field the off-diagonal terms cancel, leaving $c^t f=0$, where $c=\diag(D\bmod\pi)$ and $f=\diag(\Delta\bmod\pi)$. Choose a binary symmetric $Z$ from Lemma~\ref{binary} with $\diag Z+Zc=f$. Taking $P=I+\pi DZ$ gives exactly
+\[
+ P^\dagger GP-H=u^{a+1}(\Delta+Z+ZDZ)
+\]
+because $\pi+\bar\pi=\pi\bar\pi=u$. Its scaled diagonal vanishes modulo $\pi$, as $\diag(ZDZ)\equiv Zc$. Its off-diagonal errors at depth $2a+2$ are removed by the strict upper correction, whose quadratic cost has depth at least $2a+4$. This leaves depth at least $2a+3$.
+
+At any depth $n\ge 2a+3$ use the upper triangle as before and include $X_{ii}=(\pi/u)L_{ii}$. This is integral, since $v(X_{ii})\ge n-1$, and its trace is $L_{ii}$. The new depth is at least $2(n-1)-d\ge n+1$. For odd $n$ the improved estimate is $2n-d$. Successive changes have depths at least $n-1-d$ tending to infinity. The product and exact-isometry argument of the proposition applies verbatim. Only the residue is guaranteed to survive the critical correction.
+\end{proof}
+
+Without a norm constraint the lines $1$ and $1+u$ already coincide modulo $\pi^2$ but cannot be isometric. For odd $d$, depth $d+2$ is odd and the last triangular iteration starts directly there, since $2(d+2)-d=d+4$ and the following even step grows strictly. This observation will remove any separate norm test on odd Jordan blocks.

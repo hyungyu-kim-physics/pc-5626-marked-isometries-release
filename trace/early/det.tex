@@ -1,0 +1,134 @@
+\section{Exact determinant images at the wild place}\label{sec:det}
+Write $F=\mathbb F_2((u))$, $B=\mathbb F_2[[u]]$, $E=\mathbb F_2((\pi))$ and
+$O=\mathbb F_2[[\pi]]$, with $\pi=1+t$ and $u=t+t^{-1}=\pi^2/t$.
+Use $v(\pi)=1$, hence $v(u)=2$. The polynomial $X^2+uX+u$ is Eisenstein and
+separable, so $O=B+B\pi$ and $\bar\pi=\pi+u=\pi/t$. In particular
+\[
+ \operatorname{Tr}(a+b\pi)=ub,\qquad N(a+b\pi)=a^2+uab+ub^2 .
+\]
+The trace dual of $O$ is $u^{-1}O$ by the trace matrix in this basis,
+so the different is $uO=\pi^2O$. In particular $\operatorname{Tr}(O)=uB$,
+and $\operatorname{Tr}(\pi^jO)=u^{\lfloor(j+2)/2\rfloor}B$ for every integer $j$,
+by scaling the cases $j=0,1$. The two automorphisms coincide modulo
+$\pi^2$ and differ on $\pi$ modulo $\pi^3$. The lower ramification groups
+are the full group through index $1$, then trivial, with the same upper break $1$.
+The norm image is
+\[
+ N(E^\times)=u^{\mathbb Z}(1+u^2B).
+\]
+Indeed $N(\pi)=u$ and a unit has $a\equiv1\bmod u$, so the linear term in $u$
+vanishes. Conversely $N(1+b\pi)=1+u(b+b^2)$, and $b+b^2=c$ has the solution
+$\sum_{i\ge0}c^{2^i}$ for $c\in uB$.
+
+Set $U_j=\{z\in O^\times:z\bar z=1,\ v(z-1)\ge j\}$ for $j\ge0$.
+The group denoted $U_1^0(A_{v_0})$ in the fixed proof, line 218, is
+\emph{exactly} $U_2$ in this numbering. Here $U_0=U_1$, and the coefficient
+of $\pi$ modulo $\pi^2$ yields $U_1/U_2\simeq\mathbb F_2$ with representatives
+$1,t$. Both are global norm-one units.
+
+\begin{lemma}[Depth-controlled Hilbert 90]
+For every $n\ge1$,
+$\{w/\bar w:w\in 1+\pi^nO\}=U_{n+1}$.
+\end{lemma}
+\begin{proof}
+For $x=a+b\pi\in O$ one has $v(x-\bar x)=2+v(b)\ge v(x)+1$,
+with equality for odd $v(x)$. Apply this to $w-1$ for the inclusion.
+For $z\ne1$ on the right take $w=1+z$, giving $w/\bar w=z$.
+Odd $v(w)$ would force $v(z-1)=1$. Scale by $F^\times$ to a unit
+$a+b\pi$ and divide by its unit constant term to get $1+c\pi$.
+Then $v(c)+2=v(z-1)$, so $v(c\pi)\ge n$. For $z=1$ use $w=1$.
+\end{proof}
+
+Let $L$ be a positive-rank free $O$-lattice with integral Hermitian pairing
+$h$ linear in the second argument and nonsingular over $E$. Write $G_0$
+for its integral unitary group and $G_n$ for the kernel of reduction modulo
+$\pi^n$ for $n\ge1$. Take an orthogonal decomposition
+$L=\perp_j L_j$ into nonzero blocks of distinct scales $j$ whose matrices
+$H_j$ satisfy $\pi^{-j}H_j\in\operatorname{GL}_{r_j}(O)$.
+For existence, take the least valuation $j$ of any matrix entry.
+A vector with norm of valuation $j$ splits off an orthogonal line.
+If none exists, a pair attaining scale $j$ has a binary Gram matrix
+invertible after division by $\pi^j$, since both diagonal entries then vanish
+in the reduction. In either case solving for the orthogonal projection uses
+integral coefficients as all pairings are divisible by $\pi^j$.
+Iterate on the complement and group equal scales.
+Put
+\[
+ b_j=\min_{x\in L_j} v(h(x,x))-j,\qquad b=\min_j b_j ,
+ \qquad v(0)=+\infty .
+\]
+We have $0\le b_j\le2$ for even $j$ and $b_j=1$ for odd $j$.
+Indeed polarizing norms gives all traces of pairings,
+which together generate $\operatorname{Tr}(\pi^jO)$ over $B$.
+Its least valuation is $j+2$ for even $j$ and $j+1$ for odd $j$.
+Norm valuations are even.
+
+\begin{theorem}[Determinants at every depth]\label{thm:det-filtration}
+For any such decomposition,
+\[
+ \boxed{\displaystyle
+ \det G_0=U_b,\qquad
+ \det G_n=U_{n+\min(b,1)}\quad(n\ge1).}
+\]
+In particular $\det G_1\supseteq U_2$, without any modularity hypothesis.
+\end{theorem}
+\begin{proof}
+If $b<2$, choose $v_0\in L_j$ attaining the minimum $j+b$. For $z\in U_{n+b}$
+use the map
+\[
+ x\longmapsto x+(z-1)v_0\,h(v_0,x)/h(v_0,v_0).
+\]
+Over $E$ this acts by $z$ on the line and trivially on its orthogonal complement.
+Its difference from the identity maps $L$ into $\pi^nL$, since the pairing
+in the numerator has valuation at least $j$. Its determinant is the unit $z$,
+so its inverse is integral. This includes $n=0$.
+
+If $b=2$, all scales are even. Divide a block of scale $j$ by $u^{j/2}$.
+It is now unimodular with all norms in $uB$. Choose two vectors paired to $1$
+so their Gram matrix is
+$\left(\begin{smallmatrix}uA&1\\1&uC\end{smallmatrix}\right)$ with $A,C\in B$.
+They span an orthogonal summand as its determinant is a unit.
+A vector with coordinates $(1,\pi c)$ has norm $u(A+c+uCc^2)$.
+There exists $c\in B$ killing this norm by contraction of $c\mapsto A+uCc^2$.
+The second basis vector still pairs to a unit with this isotropic vector.
+Normalize that pairing to $1$ and add a multiple of the isotropic vector to
+the partner to kill its norm, using $\operatorname{Tr}(O)=uB$.
+On this scaled hyperbolic plane use $\operatorname{diag}(w,\bar w^{-1})$
+and extend by the identity. Depth-controlled Hilbert 90 realizes $U_{n+1}$
+for $n\ge1$, and $n=1$ also gives $U_2$ for $G_0$.
+
+For the upper bounds, $b=0$ is immediate. Suppose $b>0$.
+Each $J_j=\pi^{-j}H_j\bmod\pi$ is nonsingular alternating.
+For $n\ge1$ write $g=I+\pi^n X\in G_n$. Since
+$H X=( (g^\dagger)^{-1}-I)H/\pi^n$ for $H=\bigoplus H_j$,
+the $(i,j)$ block of $X$ is divisible by $\pi^{\max(0,j-i)}$.
+The $(j,j)$ block of $X^\dagger H X$ is therefore divisible by $\pi^j$.
+Taking that diagonal block in $g^\dagger H g=H$, dividing the difference by
+$\pi^{j+n}$ and reducing gives
+$X_{jj}^{t} J_j+J_j X_{jj}=0$ over $\mathbb F_2$, as $\bar\pi/\pi\equiv1$.
+Thus $\operatorname{tr}(X_{jj})=0$ modulo $\pi$, since $J_j^{-1}$ is alternating
+and $J_j X_{jj}$ is symmetric. Now $\det g\equiv1+\pi^n\operatorname{tr} X
+\equiv1\bmod\pi^{n+1}$, as required.
+
+For $G_0$ only $b=2$ needs work. The same divisibility on $g_{ij}$ follows
+from $Hg=(g^\dagger)^{-1}H$. As all scales are even, $g$ is block triangular modulo
+$\pi^2$ in increasing scale order. In the $(j,j)$ isometry equation every
+other block contributes at valuation at least $j+2$. Divide by $u^{j/2}$
+and reduce modulo $\pi^2$. The involution is trivial there and $u^{-j/2}H_j$
+is nonsingular alternating, so $\det g_{jj}=1$ modulo $\pi^2$ by the Pfaffian
+identity $\operatorname{Pf}(P^t A P)=\det(P)\operatorname{Pf}(A)$, valid by
+reduction of the universal integral polynomial identity. Multiply the block
+determinants to conclude.
+\end{proof}
+
+The unimodular hyperbolic plane has $b=2$ and realizes the sharp uniform
+bound $U_2$ at depth one. At depth two it misses $t^2\in U_2\setminus U_3$.
+The line $(1)$ has image $U_1$ at depth one. For the binary matrix
+$\left(\begin{smallmatrix}0&\pi\\\bar\pi&0\end{smallmatrix}\right)$
+one has $b=1$, giving full image $U_1$ and principal image $U_2$.
+Thus the full unitary group alone need not answer the residue-preserving question.
+
+For comparison, M.~Kirschmer, \emph{Determinant groups of Hermitian lattices
+over local fields}, Theorem~3.7, determines the full group under a standing
+characteristic different from two hypothesis in Section~2. Its reflection
+and symplectic arguments are pertinent precedents. We do not invoke that theorem.

@@ -1,0 +1,22 @@
+Lean (version 4.20.0, x86_64-unknown-linux-gnu, commit 77cfc4d1a4f6, Release)
+Lean (version 4.20.0, x86_64-unknown-linux-gnu, commit 77cfc4d1a4f6, Release)
+'Planon.scaledStep' depends on axioms: [propext, Quot.sound]
+'Planon.matrixStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planon.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planon.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planon.transport' depends on axioms: [propext, Quot.sound]
+'Planon.completeLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planon.critical' depends on axioms: [propext, Quot.sound]
+'Planon.existsLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean (version 4.20.0, x86_64-unknown-linux-gnu, commit 77cfc4d1a4f6, Release)
+'Planon.diagonalStar' depends on axioms: [propext, Quot.sound]
+'Planon.orthogonalLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planon.hilbertWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planon.hyperbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planon.transportedLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planon.integralPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean (version 4.20.0, x86_64-unknown-linux-gnu, commit 77cfc4d1a4f6, Release)
+'Planon.binaryCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Precision 8 axiom reports checked
+Determinant 6 axiom reports checked
+Binary 1 axiom reports checked

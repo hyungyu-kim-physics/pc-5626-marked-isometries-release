@@ -1,0 +1,19 @@
+sharp family 0 ok
+sharp family 1 ok
+sharp family 3 ok
+sharp family 7 ok
+gap 2 lower shear admissible False
+gap 4 lower shear admissible True
+gap 6 lower shear admissible True
+gap 8 lower shear admissible True
+transport 0 ok
+transport 1 ok
+transport 2 ok
+transport 3 ok
+all checks passed
+rank 4 known witness, scales 0 1 4 ok
+rank 4 known witness, scales 0 3 6 ok
+rank 4 known witness, scales 0 5 8 ok
+rank 4 known witness, scales 0 7 10 ok
+rank 4 known witness, scales 0 9 12 ok
+rank 4 known witness, scales 0 11 14 ok

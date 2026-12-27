@@ -1,0 +1,28 @@
+Lean (version 4.20.0, x86_64-unknown-linux-gnu, commit 77cfc4d1a4f6, Release)
+Binary.lean:30:25: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  Z i j
+ι : Type u_1
+inst✝¹ : DecidableEq ι
+inst✝ : Fintype ι
+c f : ι → ZMod 2
+Z : ι → ι → ZMod 2
+hZ : ∀ (i j : ι), Z i j = Z j i
+hf : ∀ (i : ι), Z i i + ∑ j, Z i j * c j = f i
+i j : ι
+⊢ (fun i j => Z i j * c j * c i) i j = (fun i j => Z i j * c j * c i) j i
+Binary.lean:49:23: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  f i * ?b
+case neg.intro.refine_1
+ι : Type u_1
+inst✝¹ : DecidableEq ι
+inst✝ : Fintype ι
+c f : ι → ZMod 2
+h : ∑ i, f i * c i = 0
+p : ι
+hp : c p ≠ 0
+h1 : c p = 1
+e : ι → ZMod 2 := fun i => if i = p then 1 else 0
+he : ∑ j, e j * c j = 1
+i j : ι
+⊢ (fun i j => f i * e j + e i * f j) i j = (fun i j => f i * e j + e i * f j) j i
+'Planon.binaryCorrection' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
